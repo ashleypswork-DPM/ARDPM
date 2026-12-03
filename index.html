@@ -218,6 +218,37 @@ tbody td{padding:8px 11px;vertical-align:top;}
 .no-data{padding:40px;text-align:center;color:var(--text-light);font-size:13px;}
 .status-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.4px;}
 .status-reject{background:#f3e5f8;color:#8e44ad;}
+.tk-badge{display:inline-block;min-width:18px;padding:1px 6px;border-radius:10px;background:#e67e22;color:#fff;font-size:10px;font-weight:800;margin-left:6px;line-height:16px;text-align:center}
+.tk-badge.hide{display:none}
+.tk-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tk-tabs button{border:1px solid var(--border,#dfe4ea);background:#fff;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;color:#555}
+.tk-tabs button.on{background:var(--primary,#1a3a5c);border-color:var(--primary,#1a3a5c);color:#fff}
+.tk-pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10px;font-weight:700;white-space:nowrap}
+.tk-pill.w{background:#fdf6e7;color:#b7791f}.tk-pill.g{background:#e8f6ee;color:#1e8449}.tk-pill.r{background:#fdecea;color:#c0392b}.tk-pill.b{background:#eaf1fa;color:#2563a8}.tk-pill.n{background:#eef2f6;color:#667}
+.tk-detail{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:860px){.tk-detail{grid-template-columns:1fr}}
+.tk-box{border:1px solid #e3e8ef;border-radius:10px;padding:12px 14px;background:#fff}
+.tk-box h4{font-size:12px;color:#1a3a5c;margin:0 0 8px;text-transform:uppercase;letter-spacing:.4px}
+.tk-kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12px}
+.tk-kv span{color:#778}
+table.tk-rk{width:100%;border-collapse:collapse;font-size:12px}
+table.tk-rk th,table.tk-rk td{border:1px solid #444;padding:4px 7px;vertical-align:top}
+table.tk-rk th{background:#ececec}
+table.tk-rk td.c{text-align:center}table.tk-rk td.n{text-align:right;white-space:nowrap}
+table.tk-rk tr.t td{font-weight:800;background:#f5f5f5}
+.tk-sr{display:flex;gap:10px;align-items:center;border:1px solid #e3e8ef;border-radius:9px;padding:8px 10px;margin-top:7px;font-size:12px;flex-wrap:wrap}
+.tk-sr .tg{background:#eaf1fa;color:#2563a8;font-weight:700;font-size:11px;border-radius:6px;padding:2px 7px}
+.tk-files{display:flex;gap:6px;flex-wrap:wrap}
+.tk-fbtn{border:1px solid #cfd6df;background:#fff;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;color:#2563a8;font-weight:600}
+.tk-radio{display:flex;gap:8px;flex-wrap:wrap}
+.tk-radio label{flex:1;min-width:180px;border:1.5px solid #d6dde7;border-radius:10px;padding:9px 11px;cursor:pointer;font-size:12px}
+.tk-radio label.on{border-color:#16a085;background:#effaf7}
+#modal-tk-dinas .tk-radio label{text-transform:none;letter-spacing:0;font-weight:400;color:#445;font-size:11.5px;line-height:1.4;margin:0;display:block}
+#modal-tk-dinas .tk-radio label b{color:#16202c;text-transform:none}
+#tka-form .tka-pw{display:flex;gap:6px}#tka-form .tka-pw input{flex:1;min-width:0}#tka-form .tka-pw button{padding:0 10px;flex-shrink:0}
+.tk-radio b{display:block;font-size:12.5px;margin-bottom:2px}
+.tk-pass{background:#effaf7;border:1.5px solid #16a085;border-radius:10px;padding:12px 14px;margin:10px 0}
+.tk-pass code{font-size:18px;font-weight:800;letter-spacing:1px;background:#fff;padding:3px 10px;border-radius:6px;border:1px solid #bfe5dd}
 .tab-btn.tab-unship.active{color:#d35400;border-bottom-color:#d35400;}
 .status-unship-paid{background:#e8f6ee;color:#1e8449;}
 .status-unship-unpaid{background:#fdecdf;color:#d35400;}
@@ -545,6 +576,14 @@ input.num-fmt{font-variant-numeric:tabular-nums;}
         <button class="btn-sidebar side-child" onclick="openImportModal()">📥 Import dari Excel</button>
       </div>
     </div>
+    <div class="side-group" id="sg-tk">
+      <button class="btn-sidebar side-parent" onclick="toggleSideGroup_('sg-tk')"><span class="side-ico" style="display:inline-flex;align-items:center;justify-content:center;font-size:15px;filter:none">👷</span> Teknisi &amp; Dinas <span class="tk-badge hide" id="tk-badge-top"></span><span class="side-caret">▸</span></button>
+      <div class="side-children">
+        <button class="btn-sidebar side-child" onclick="openTkDinas('dinas')">🧳 Pengajuan Biaya Dinas <span class="tk-badge hide" id="tk-badge"></span></button>
+        <button class="btn-sidebar side-child" onclick="openTkDinas('sr')">🛠️ Laporan Service</button>
+        <button class="btn-sidebar side-child" onclick="openTkAkun()">🔑 Akun Teknisi</button>
+      </div>
+    </div>
     <div class="side-group" id="sg-loc">
       <button class="btn-sidebar side-parent loc" onclick="toggleSideGroup_('sg-loc')"><img class="side-ico" src="data:image/png;base64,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" alt=""> Kelola Lokasi dan Sales <span class="side-caret">▸</span></button>
       <div class="side-children">
@@ -808,6 +847,47 @@ input.num-fmt{font-variant-numeric:tabular-nums;}
   </div>
 </div>
 <datalist id="cust-dl"></datalist>
+<datalist id="tk-inv-dl"></datalist>
+<!-- MODAL: AKUN TEKNISI -->
+<div class="modal-overlay" id="modal-tk-akun" style="z-index:2000">
+  <div class="modal" style="max-width:980px">
+    <div class="modal-header"><h3>🔑 Akun Teknisi</h3><button class="modal-close" onclick="closeModal('modal-tk-akun')">×</button></div>
+    <div class="modal-body">
+      <div class="tk-box" style="margin-bottom:12px;background:#f7fafc">
+        <div style="font-size:12px;color:#556;margin-bottom:6px"><b>Link aplikasi teknisi</b> — kirim ke teknisi beserta ID &amp; password masing-masing.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="tk-url" style="flex:1;min-width:260px" onchange="saveTkUrl_()"><button class="btn btn-outline" onclick="copyText_(document.getElementById('tk-url').value,'Link aplikasi teknisi disalin')">🔗 Salin link</button></div>
+      </div>
+      <div id="tk-pass-box"></div>
+      <div class="bk-form" id="tka-form">
+        <div class="bk-form-title" id="tka-title">Tambah Akun Teknisi</div>
+        <div class="form-grid" style="grid-template-columns:1.3fr 1fr 1fr 1.3fr;">
+          <div class="form-group"><label>Nama Teknisi</label><input type="text" id="tka-nama" placeholder="Nama lengkap"></div>
+          <div class="form-group"><label>Jabatan</label><input type="text" id="tka-jab" list="tka-jab-dl" placeholder="Teknisi"><datalist id="tka-jab-dl"><option>Teknisi</option><option>Sales</option><option>Kepala Teknisi</option></datalist></div>
+          <div class="form-group"><label>ID Login</label><input type="text" id="tka-user" placeholder="mis. yodi" autocapitalize="none"></div>
+          <div class="form-group"><label id="tka-pass-lbl">Password</label><div class="tka-pw"><input type="text" id="tka-pass" placeholder="min. 6 karakter"><button class="btn btn-outline" type="button" onclick="document.getElementById('tka-pass').value=genTkPass_()" title="Buat password acak">🎲</button></div></div>
+        </div>
+        <div class="bk-actions">
+          <button class="btn btn-outline" id="tka-cancel" style="display:none" onclick="tkaReset_()">Batal Edit</button>
+          <button class="btn btn-primary" id="tka-save" onclick="requireAuth(saveTkAkun)">💾 Simpan Akun</button>
+        </div>
+        <p class="field-hint" style="margin-top:6px">Hanya admin yang membuat &amp; mengganti password. Password hanya ditampilkan sekali setelah disimpan — salin lalu kirim ke teknisi. Begitu password diganti / akun dinonaktifkan, login teknisi di HP mana pun otomatis terputus.</p>
+      </div>
+      <div class="bk-table-wrap"><table class="pay-list bk-table">
+        <thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th>ID Login</th><th>Status</th><th>Login terakhir</th><th></th></tr></thead>
+        <tbody id="tka-tbody"><tr><td colspan="7" style="text-align:center;padding:18px;color:#999">Memuat…</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('modal-tk-akun')">Tutup</button></div>
+  </div>
+</div>
+<!-- MODAL: PENGAJUAN DINAS & LAPORAN SERVICE -->
+<div class="modal-overlay" id="modal-tk-dinas" style="z-index:1900">
+  <div class="modal" style="max-width:1180px">
+    <div class="modal-header"><h3 id="tkd-title">🧳 Pengajuan Daftar Biaya Perjalanan Dinas</h3><button class="modal-close" onclick="closeModal('modal-tk-dinas')">×</button></div>
+    <div class="modal-body" id="tkd-body"></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="refreshTkData_(true)">🔄 Muat ulang</button><button class="btn btn-outline" onclick="closeModal('modal-tk-dinas')">Tutup</button></div>
+  </div>
+</div>
 <!-- MODAL: DATABASE CUSTOMER -->
 <div class="modal-overlay" id="modal-customer" style="z-index:2000">
   <div class="modal" style="max-width:1100px">
@@ -1190,7 +1270,7 @@ function setSyncStatus(text){
 // ter-tulis di URL (browser history / server access log).
 // Code.gs yang terpasang (deployment /exec) masih versi lama -> Booking Nomor Invoice,
 // NPWP, dll. TIDAK ikut tersimpan ke Sheets. Tampilkan peringatan supaya kelihatan.
-const API_VERSION_NEEDED=8;
+const API_VERSION_NEEDED=9;
 let oldServerWarned_=false;
 function warnOldServer_(result){
   if(result && Number(result.apiVersion)>=API_VERSION_NEEDED) return false;
@@ -4919,6 +4999,294 @@ function buildInvoiceDoc_(id, type, payIdx){
   }
 }
 
+
+// ═══════════════════════════════════════════════════════
+// TEKNISI & DINAS — Akun teknisi, Laporan Service, Pengajuan Daftar Biaya
+// Perjalanan Dinas (data dari aplikasi teknisi lewat Code.gs; terpisah dari A/R)
+// ═══════════════════════════════════════════════════════
+let tkData_=null, tkTab_='dinas', tkFilter_='DIAJUKAN', tkSearch_='', tkDetailId_=null, tkaEditId_=null, tkAccounts_=[];
+function tkDefaultUrl_(){ try{ return new URL('teknisi.html', location.href).href.split('?')[0]; }catch(e){ return 'teknisi.html'; } }
+function tkUrl_(){ return (db.ptInfo&&db.ptInfo.teknisiUrl)||tkDefaultUrl_(); }
+async function saveTkUrl_(){ db.ptInfo=db.ptInfo||{}; db.ptInfo.teknisiUrl=document.getElementById('tk-url').value.trim(); await saveData(); toast('Link aplikasi teknisi disimpan'); }
+async function copyText_(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg||'Disalin'); }catch(e){ prompt('Salin teks berikut:',t); } }
+function genTkPass_(){ const c='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; const a=new Uint32Array(8); (window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*1e9)}).getRandomValues(a); a.forEach(v=>s+=c[v%c.length]); return s; }
+function tkEsc_(s){ return escAttr_(s==null?'':s); }
+function tkDate_(s){ return s?fmtDate(String(s).slice(0,10)):'-'; }
+function tkDT_(s){ return s?String(s).replace('T',' ').slice(0,16):'-'; }
+function tkRp_(n){ return fmt(Math.round(Number(n)||0)); }
+
+// ── Akun Teknisi ──
+async function openTkAkun(){ closeSidebarMobile(); tkaReset_(); document.getElementById('tk-url').value=tkUrl_(); document.getElementById('tk-pass-box').innerHTML=''; openModal('modal-tk-akun'); await loadTkAkun_(); }
+async function loadTkAkun_(){
+  const tb=document.getElementById('tka-tbody');
+  try{ const r=await apiPost_('tkAdminAccounts',{}); tkAccounts_=r.accounts||[]; renderTkAkun_(); }
+  catch(e){ tb.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:18px;color:#c0392b">${tkEsc_(e.message)}${/Invalid action/.test(e.message)?' — Code.gs belum versi terbaru (API 9).':''}</td></tr>`; }
+}
+function renderTkAkun_(){
+  const tb=document.getElementById('tka-tbody');
+  if(!tkAccounts_.length){ tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:18px;color:#999">Belum ada akun teknisi. Tambahkan di atas.</td></tr>'; return; }
+  tb.innerHTML=tkAccounts_.map((a,i)=>`<tr><td class="bk-no">${i+1}</td><td><b>${tkEsc_(a.nama)}</b></td><td>${tkEsc_(a.jabatan)}</td><td><code>${tkEsc_(a.username)}</code></td>
+    <td>${a.aktif?'<span class="tk-pill g">AKTIF</span>':'<span class="tk-pill n">NONAKTIF</span>'}</td><td>${tkDT_(a.lastLogin)}</td>
+    <td style="white-space:nowrap"><button class="icon-btn" title="Edit" onclick="editTkAkun('${a.id}')">✏️</button>
+      <button class="icon-btn" title="Buat password baru" onclick="requireAuth(resetTkPass,'${a.id}')">🔑</button>
+      <button class="icon-btn" title="${a.aktif?'Nonaktifkan':'Aktifkan'}" onclick="requireAuth(toggleTkAktif,'${a.id}')">${a.aktif?'⛔':'✅'}</button></td></tr>`).join('');
+}
+function tkaReset_(){ tkaEditId_=null; ['tka-nama','tka-jab','tka-user','tka-pass'].forEach(id=>document.getElementById(id).value=''); document.getElementById('tka-jab').value='Teknisi';
+  document.getElementById('tka-title').textContent='Tambah Akun Teknisi'; document.getElementById('tka-pass-lbl').textContent='Password'; document.getElementById('tka-cancel').style.display='none'; document.getElementById('tka-save').innerHTML='💾 Simpan Akun'; }
+function editTkAkun(id){ const a=tkAccounts_.find(x=>x.id===id); if(!a) return; tkaEditId_=id;
+  document.getElementById('tka-nama').value=a.nama; document.getElementById('tka-jab').value=a.jabatan; document.getElementById('tka-user').value=a.username; document.getElementById('tka-pass').value='';
+  document.getElementById('tka-title').textContent='Edit Akun: '+a.nama; document.getElementById('tka-pass-lbl').textContent='Password baru (kosongkan bila tidak diganti)';
+  document.getElementById('tka-cancel').style.display=''; document.getElementById('tka-save').innerHTML='💾 Simpan Perubahan'; }
+function showTkPass_(a,pass){
+  const msg=`Akun Aplikasi Teknisi PT. Delta Prima Makmur\nLink: ${tkUrl_()}\nID: ${a.username}\nPassword: ${pass}\n\nMohon jangan dibagikan ke orang lain.`;
+  document.getElementById('tk-pass-box').innerHTML=`<div class="tk-pass"><div style="font-size:12px;margin-bottom:6px">✅ Password untuk <b>${tkEsc_(a.nama)}</b> (ID <code>${tkEsc_(a.username)}</code>) — <b>hanya ditampilkan sekali</b>:</div>
+    <code id="tk-pass-show">${tkEsc_(pass)}</code>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-outline" onclick="copyText_(${JSON.stringify(pass).replace(/"/g,'&quot;')},'Password disalin')">📋 Salin password</button>
+      <button class="btn btn-primary" onclick="copyText_(${JSON.stringify(msg).replace(/"/g,'&quot;')},'Pesan untuk teknisi disalin — tempel di WhatsApp')">💬 Salin pesan untuk WhatsApp</button></div></div>`;
+}
+async function saveTkAkun(){
+  const v=id=>document.getElementById(id).value.trim();
+  const a={id:tkaEditId_||undefined,nama:v('tka-nama'),jabatan:v('tka-jab')||'Teknisi',username:v('tka-user').toLowerCase(),password:v('tka-pass')||undefined};
+  if(!a.nama||!a.username){ toast('Nama & ID login wajib diisi','error'); return; }
+  if(!tkaEditId_&&!a.password){ a.password=genTkPass_(); }
+  try{ await apiPost_('tkAdminSaveAccount',a); toast(tkaEditId_?'Akun diperbarui':'Akun teknisi dibuat');
+    if(a.password) showTkPass_(a,a.password); else document.getElementById('tk-pass-box').innerHTML='';
+    tkaReset_(); await loadTkAkun_(); }
+  catch(e){ toast(e.message,'error'); }
+}
+async function resetTkPass(id){
+  const a=tkAccounts_.find(x=>x.id===id); if(!a) return;
+  if(!confirm(`Buat password baru untuk ${a.nama}?\nLogin lama di HP teknisi akan terputus.`)) return;
+  const pass=genTkPass_();
+  try{ await apiPost_('tkAdminSaveAccount',{id:a.id,nama:a.nama,jabatan:a.jabatan,username:a.username,password:pass}); showTkPass_(a,pass); toast('Password baru dibuat'); await loadTkAkun_(); }
+  catch(e){ toast(e.message,'error'); }
+}
+async function toggleTkAktif(id){
+  const a=tkAccounts_.find(x=>x.id===id); if(!a) return;
+  if(!confirm(`${a.aktif?'Nonaktifkan':'Aktifkan kembali'} akun ${a.nama}?`)) return;
+  try{ await apiPost_('tkAdminSaveAccount',{id:a.id,nama:a.nama,jabatan:a.jabatan,username:a.username,aktif:!a.aktif}); toast(a.aktif?'Akun dinonaktifkan':'Akun diaktifkan'); await loadTkAkun_(); }
+  catch(e){ toast(e.message,'error'); }
+}
+
+// ── Data laporan teknisi ──
+async function refreshTkData_(rerender){
+  try{ const r=await apiPost_('tkAdminList',{}); tkData_={reports:r.reports||[],dinas:r.dinas||[]}; updateTkBadge_(); if(rerender) renderTkDinas_(); return tkData_; }
+  catch(e){ if(rerender) document.getElementById('tkd-body').innerHTML=`<div style="padding:20px;color:#c0392b">${tkEsc_(e.message)}${/Invalid action/.test(e.message)?' — Code.gs belum versi terbaru (API 9).':''}</div>`; return null; }
+}
+function updateTkBadge_(){
+  const n=tkData_?tkData_.dinas.filter(d=>d.status==='DIAJUKAN').length:0;
+  ['tk-badge','tk-badge-top'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.textContent=n; el.classList.toggle('hide',!n); } });
+}
+async function openTkDinas(tab){
+  closeSidebarMobile(); tkTab_=tab||'dinas'; tkDetailId_=null; tkSearch_='';
+  document.getElementById('tkd-body').innerHTML='<div style="padding:30px;text-align:center;color:#999">Memuat data dari aplikasi teknisi…</div>';
+  openModal('modal-tk-dinas');
+  await refreshTkData_(true);
+}
+function tkDinasPill_(s){ return s==='SELESAI'?'<span class="tk-pill g">SELESAI</span>':s==='DITOLAK'?'<span class="tk-pill r">DITOLAK</span>':'<span class="tk-pill w">MENUNGGU REVIU</span>'; }
+function tkSrPill_(r){ return r.status==='DRAFT'?'<span class="tk-pill w">DRAFT</span>':'<span class="tk-pill b">FINAL</span>'; }
+function renderTkDinas_(){
+  if(!tkData_) return;
+  if(tkDetailId_) return renderTkDinasDetail_(tkDetailId_);
+  const body=document.getElementById('tkd-body');
+  document.getElementById('tkd-title').textContent=tkTab_==='sr'?'🛠️ Laporan Service Teknisi':'🧳 Pengajuan Daftar Biaya Perjalanan Dinas';
+  const D=tkData_.dinas, cnt=s=>D.filter(d=>d.status===s).length;
+  let h=`<div class="tk-tabs"><button class="${tkTab_==='dinas'?'on':''}" onclick="tkTab_='dinas';renderTkDinas_()">🧳 Pengajuan Biaya Dinas</button><button class="${tkTab_==='sr'?'on':''}" onclick="tkTab_='sr';renderTkDinas_()">🛠️ Laporan Service (${tkData_.reports.length})</button></div>`;
+  const q=tkSearch_.toLowerCase();
+  if(tkTab_==='dinas'){
+    h+=`<div class="tk-tabs">${[['DIAJUKAN','Menunggu reviu'],['SELESAI','Selesai'],['DITOLAK','Ditolak'],['ALL','Semua']].map(([k,l])=>`<button class="${tkFilter_===k?'on':''}" onclick="tkFilter_='${k}';renderTkDinas_()">${l} (${k==='ALL'?D.length:cnt(k)})</button>`).join('')}</div>
+      <div class="bk-toolbar"><input type="text" placeholder="🔍 Cari no pengajuan / pegawai / tujuan / customer..." value="${tkEsc_(tkSearch_)}" oninput="tkSearch_=this.value;renderTkDinasRows_()"></div>
+      <div class="bk-table-wrap"><table class="pay-list bk-table"><thead><tr><th>No Pengajuan</th><th>Diajukan</th><th>Pegawai</th><th>Tujuan &amp; tanggal</th><th>Servis</th><th>Total</th><th>Dibebankan</th><th>Status</th><th></th></tr></thead><tbody id="tkd-rows"></tbody></table></div>`;
+    body.innerHTML=h; renderTkDinasRows_();
+  } else {
+    h+=`<div class="bk-toolbar"><input type="text" placeholder="🔍 Cari no SR / customer / serial / teknisi..." value="${tkEsc_(tkSearch_)}" oninput="tkSearch_=this.value;renderTkSrRows_()"></div>
+      <div class="bk-table-wrap"><table class="pay-list bk-table"><thead><tr><th>No SR</th><th>Tanggal</th><th>Teknisi</th><th>Customer</th><th>Mesin / S/N</th><th>Type</th><th>Charge</th><th>Status</th><th>Dinas</th><th>File</th></tr></thead><tbody id="tkd-rows"></tbody></table></div>`;
+    body.innerHTML=h; renderTkSrRows_();
+  }
+}
+function renderTkDinasRows_(){
+  const q=tkSearch_.toLowerCase();
+  const list=tkData_.dinas.filter(d=>(tkFilter_==='ALL'||d.status===tkFilter_)&&(!q||[d.no,d.teknisi,d.tujuan,(d.customers||[]).join(' '),(d.srNos||[]).join(' ')].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.diajukan).localeCompare(String(a.diajukan)));
+  document.getElementById('tkd-rows').innerHTML=list.length?list.map(d=>`<tr style="cursor:pointer" onclick="openTkDinasDetail('${d.id}')">
+    <td><b>${tkEsc_(d.no)}</b></td><td>${tkDT_(d.diajukan)}</td><td><b>${tkEsc_(d.teknisi)}</b><br><span class="text-sm">${tkEsc_(d.jabatan||'')}</span></td>
+    <td>${tkEsc_(d.tujuan)}<br><span class="text-sm">${tkDate_(d.berangkat)} – ${tkDate_(d.pulang)}</span></td><td>${(d.srNos||[]).map(tkEsc_).join(', ')||'-'}</td>
+    <td class="text-right"><b>${tkRp_(d.total)}</b></td><td>${d.dibebankan==='CUSTOMER'?'<span class="tk-pill b">CUSTOMER</span>':d.dibebankan==='KANTOR'?'<span class="tk-pill w">KANTOR</span>':'-'}</td>
+    <td>${tkDinasPill_(d.status)}</td><td><button class="btn btn-outline" style="font-size:11px;padding:4px 10px">Buka</button></td></tr>`).join('')
+    :`<tr><td colspan="9" style="text-align:center;padding:20px;color:#999">Tidak ada pengajuan${tkFilter_==='DIAJUKAN'?' yang menunggu reviu':''}.</td></tr>`;
+}
+function renderTkSrRows_(){
+  const q=tkSearch_.toLowerCase();
+  const list=tkData_.reports.filter(r=>!q||[r.noSr,r.customer,r.teknisi,r.mesin&&r.mesin.model,r.mesin&&r.mesin.serial].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>String(b.tanggal||'').localeCompare(String(a.tanggal||''))||String(b.updated).localeCompare(String(a.updated)));
+  document.getElementById('tkd-rows').innerHTML=list.length?list.map(r=>{ const m=r.mesin||{}; return `<tr>
+    <td><b>${tkEsc_(r.noSr)}</b></td><td>${tkDate_(r.tanggal)}<br><span class="text-sm">${tkEsc_(r.mulai||'')}${r.selesai?'–'+tkEsc_(r.selesai):''} ${r.totalJam?'('+tkEsc_(r.totalJam)+')':''}</span></td>
+    <td>${tkEsc_(r.teknisi)}</td><td><b>${tkEsc_(r.customer)}</b>${r.signer?`<br><span class="text-sm">TTD: ${tkEsc_(r.signer.nama)}</span>`:''}</td>
+    <td>${tkEsc_(m.model||'-')}${m.serial?`<br><span class="text-sm">S/N ${tkEsc_(m.serial)}</span>`:''}</td><td>${tkEsc_(r.serviceType||'-')}</td><td>${tkEsc_(r.serviceCharge||'-')}</td>
+    <td>${tkSrPill_(r)}</td><td>${r.dinasNo?tkEsc_(r.dinasNo):'-'}</td><td>${tkSrFileBtns_(r)}</td></tr>`; }).join('')
+    :'<tr><td colspan="10" style="text-align:center;padding:20px;color:#999">Belum ada laporan service.</td></tr>';
+}
+function tkSrFileBtns_(r){
+  const f=r.files||{}, b=[];
+  if(f.pdf) b.push(`<button class="tk-fbtn" onclick="event.stopPropagation();openTkFile_('${f.pdf}','${tkEsc_(r.noSr)}.pdf')">📄 PDF</button>`);
+  (f.foto||[]).forEach((id,i)=>b.push(`<button class="tk-fbtn" onclick="event.stopPropagation();openTkFile_('${id}')">📷 Foto ${i+1}</button>`));
+  if(r.gps) b.push(`<a class="tk-fbtn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${r.gps.lat},${r.gps.lng}" onclick="event.stopPropagation()">📍 Lokasi</a>`);
+  return `<div class="tk-files">${b.join('')||'-'}</div>`;
+}
+const tkFileCache_={};
+async function openTkFile_(id,name){
+  const w=window.open('', '_blank'); if(w) w.document.write('<p style="font-family:sans-serif;padding:20px">Memuat file…</p>');
+  try{
+    let f=tkFileCache_[id]; if(!f){ f=await apiPost_('tkAdminGetFile',{id}); tkFileCache_[id]=f; }
+    const bin=atob(f.data), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([u],{type:f.mime}));
+    if(w) w.location.href=url; else { const a=document.createElement('a'); a.href=url; a.download=name||f.name||'file'; a.click(); }
+  }catch(e){ if(w) w.close(); toast(e.message,'error'); }
+}
+// Rekap (urutan sama dengan aplikasi teknisi & format Daftar Biaya Perjalanan Dinas)
+function tkNum_(v){ return Math.max(0,Math.round(Number(v)||0)); }
+function tkRekap_(d){
+  const rows=[], h=d.harian||{}, inap=d.inap||{};
+  if(tkNum_(h.hari)*tkNum_(h.tarif)) rows.push({u:`Uang Harian (${tkNum_(h.hari)} Hari x ${fmt(tkNum_(h.tarif))})`,j:tkNum_(h.hari)*tkNum_(h.tarif)});
+  (d.transport||[]).forEach(x=>{ if(tkNum_(x.jumlah)) rows.push({u:x.uraian||'Transportasi',j:tkNum_(x.jumlah)}); });
+  (d.riil||[]).forEach(x=>{ if(tkNum_(x.jumlah)) rows.push({u:x.uraian||'Pengeluaran riil',j:tkNum_(x.jumlah)}); });
+  if(tkNum_(inap.malam)*tkNum_(inap.harga)) rows.push({u:`Hotel ${tkNum_(inap.malam)} Malam${inap.kota?' di '+inap.kota:''}`,j:tkNum_(inap.malam)*tkNum_(inap.harga)});
+  (inap.lain||[]).forEach(x=>{ if(tkNum_(x.jumlah)) rows.push({u:x.uraian||'Biaya penginapan lain',j:tkNum_(x.jumlah)}); });
+  return rows;
+}
+function openTkDinasDetail(id){ tkDetailId_=id; renderTkDinasDetail_(id); }
+function tkInvList_(){
+  const m=new Map();
+  [...(db.mesin||[]),...(db.spare||[])].forEach(r=>{ if(r.noInv) m.set(r.noInv,{tgl:r.tglInv||'',cust:r.customer}); (r.payments||[]).forEach(p=>{ if(p.noInv&&p.noInv!=='x') m.set(p.noInv,{tgl:p.tgl||'',cust:r.customer}); }); });
+  (typeof invBook_==='function'?invBook_():[]).forEach(b=>{ const no=b.noInv||b.no; if(no&&!m.has(String(no))) m.set(String(no),{tgl:b.tglInv||'',cust:b.customer}); });
+  return m;
+}
+function renderTkDinasDetail_(id){
+  const d=tkData_.dinas.find(x=>x.id===id); if(!d){ tkDetailId_=null; return renderTkDinas_(); }
+  document.getElementById('tkd-title').textContent='🧳 '+d.no+' — '+d.teknisi;
+  const rows=tkRekap_(d), tot=rows.reduce((a,x)=>a+x.j,0), srs=tkData_.reports.filter(r=>(d.srIds||[]).includes(r.id));
+  const inv=tkInvList_(); document.getElementById('tk-inv-dl').innerHTML=[...inv.entries()].slice(-400).map(([no,x])=>`<option value="${tkEsc_(no)}">${tkEsc_(x.cust||'')}</option>`).join('');
+  const done=d.status==='SELESAI', locked=done;
+  const custGuess=d.customer||(srs[0]&&srs[0].customer)||'';
+  const bukti=(d.buktiIds||[]);
+  document.getElementById('tkd-body').innerHTML=`
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><button class="btn btn-outline" onclick="tkDetailId_=null;renderTkDinas_()">‹ Kembali ke daftar</button>${tkDinasPill_(d.status)}
+      <span class="text-sm">Diajukan ${tkDT_(d.diajukan)}${d.verifiedAt?' · diproses '+tkDT_(d.verifiedAt):''}</span>
+      <button class="btn btn-primary" style="margin-left:auto" onclick="printTkDinasDocx_('${d.id}')">🖨️ Cetak Daftar Biaya (Word)</button></div>
+    <div class="tk-detail">
+      <div>
+        <div class="tk-box"><h4>Pegawai &amp; perjalanan</h4><div class="tk-kv">
+          <span>Nama</span><b>${tkEsc_(d.teknisi)}</b><span>Jabatan</span><div>${tkEsc_(d.jabatan||'-')}</div>
+          <span>Tujuan</span><div>${tkEsc_(d.tujuan)}</div><span>Tanggal</span><div>${tkDate_(d.berangkat)} – ${tkDate_(d.pulang)}</div>
+          <span>Lokasi kirim</span><div>${d.gps?`<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${d.gps.lat},${d.gps.lng}">📍 ${d.gps.lat}, ${d.gps.lng} (±${d.gps.acc} m)</a>`:'-'}</div></div></div>
+        <div class="tk-box" style="margin-top:12px"><h4>Rekap biaya pertanggungjawaban</h4>
+          <table class="tk-rk"><tr><th style="width:36px">No</th><th>Uraian</th><th style="width:130px">Jumlah</th></tr>
+          ${rows.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${tkEsc_(x.u)}</td><td class="n">${tkRp_(x.j)}</td></tr>`).join('')}
+          <tr class="t"><td colspan="2" class="c">TOTAL</td><td class="n">${tkRp_(tot)}</td></tr></table>
+          ${bukti.length?`<div style="margin-top:10px"><div class="text-sm" style="margin-bottom:5px">Bukti dukung:</div><div class="tk-files">${bukti.map((b,i)=>`<button class="tk-fbtn" onclick="openTkFile_('${b.id||b}','${tkEsc_(b.name||'bukti')}')">${(b.mime||'').includes('pdf')?'📄':'🧾'} ${tkEsc_(b.name||('Bukti '+(i+1)))}</button>`).join('')}</div></div>`:''}</div>
+        <div class="tk-box" style="margin-top:12px"><h4>Servis dalam dinas ini (${srs.length})</h4>
+          ${srs.length?srs.map(r=>`<div class="tk-sr"><span class="tg">${tkEsc_(r.noSr)}</span><div style="flex:1;min-width:200px"><b>${tkEsc_(r.customer)}</b> · ${tkEsc_((r.mesin&&r.mesin.model)||'')}${r.mesin&&r.mesin.serial?' · S/N '+tkEsc_(r.mesin.serial):''}<br><span class="text-sm">${tkDate_(r.tanggal)} · ${tkEsc_(r.mulai||'')}–${tkEsc_(r.selesai||'')} (${tkEsc_(r.totalJam||'-')}) · ${tkEsc_(r.serviceType||'')} · ${tkEsc_(r.serviceCharge||'')}${r.signer?' · TTD '+tkEsc_(r.signer.nama):''}</span></div>${tkSrFileBtns_(r)}</div>`).join(''):'<div class="text-sm">Tidak ada servis (mis. hanya antar mesin).</div>'}</div>
+      </div>
+      <div>
+        <div class="tk-box"><h4>Reviu admin</h4>
+          <div class="form-group"><label>Biaya dibebankan ke</label><div class="tk-radio">
+            <label class="${d.dibebankan==='CUSTOMER'?'on':''}"><input type="radio" name="tkd-beban" value="CUSTOMER" ${d.dibebankan==='CUSTOMER'?'checked':''} ${locked?'disabled':''} onchange="tkRadio_(this)" style="display:none"><b>Ditagihkan ke Customer</b>Biaya dinas ditagihkan ke customer.</label>
+            <label class="${d.dibebankan==='KANTOR'?'on':''}"><input type="radio" name="tkd-beban" value="KANTOR" ${d.dibebankan==='KANTOR'?'checked':''} ${locked?'disabled':''} onchange="tkRadio_(this)" style="display:none"><b>Dibayar Kantor ke Pegawai</b>Kantor mengganti biaya ke pegawai.</label></div></div>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-top:8px">
+            <div class="form-group"><label>Customer</label><input type="text" id="tkd-cust" value="${tkEsc_(custGuess)}" list="cust-dl" ${locked?'disabled':''}></div>
+            <div class="form-group"><label>No Invoice (rujukan surat)</label><input type="text" id="tkd-noinv" value="${tkEsc_(d.noInv||'')}" list="tk-inv-dl" placeholder="Pilih / ketik" oninput="tkInvPick_(this.value)" ${locked?'disabled':''}></div>
+            <div class="form-group"><label>Tanggal Invoice</label><input type="date" id="tkd-tglinv" value="${tkEsc_(d.tglInv||'')}" ${locked?'disabled':''}></div>
+            <div class="form-group"><label>Kota &amp; tanggal surat</label><div style="display:flex;gap:6px"><input type="text" id="tkd-kota" value="${tkEsc_(d.kota||'Jakarta')}" style="width:42%" ${locked?'disabled':''}><input type="date" id="tkd-tglsurat" value="${tkEsc_(d.tglSurat||String(d.diajukan||'').slice(0,10))}" style="flex:1" ${locked?'disabled':''}></div></div>
+          </div>
+          <div class="form-group" style="margin-top:8px"><label>Catatan admin ${d.status!=='SELESAI'?'(wajib bila menolak — terlihat oleh teknisi)':''}</label><textarea id="tkd-cat" style="min-height:60px" ${locked?'disabled':''}>${tkEsc_(d.catatanAdmin||'')}</textarea></div>
+          <div class="bk-actions" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+            ${done?`<button class="btn btn-outline" onclick="requireAuth(tkDinasAct_,'${d.id}','reopen')">↩️ Buka kembali</button>`:`
+              <button class="btn btn-outline" onclick="tkDinasAct_('${d.id}','save')">💾 Simpan</button>
+              <button class="btn btn-danger" onclick="tkDinasAct_('${d.id}','reject')">✖ Tolak</button>
+              <button class="btn btn-primary" onclick="requireAuth(tkDinasAct_,'${d.id}','verify')">✔ Verifikasi &amp; Selesaikan</button>`}
+          </div>
+          ${d.status==='DITOLAK'?'<p class="field-hint" style="margin-top:8px">Pengajuan ditolak — teknisi bisa memperbaiki &amp; mengirim ulang dari aplikasinya.</p>':''}
+        </div>
+      </div>
+    </div>`;
+}
+function tkRadio_(el){ el.closest('.tk-radio').querySelectorAll('label').forEach(l=>l.classList.toggle('on',l.contains(el)&&el.checked)); }
+function tkInvPick_(no){ const x=tkInvList_().get(no); if(x){ if(x.tgl) document.getElementById('tkd-tglinv').value=String(x.tgl).slice(0,10); if(x.cust&&!document.getElementById('tkd-cust').value) document.getElementById('tkd-cust').value=x.cust; } }
+async function tkDinasAct_(id,act){
+  const g=x=>{ const el=document.getElementById(x); return el?el.value.trim():undefined; };
+  const beban=(document.querySelector('input[name="tkd-beban"]:checked')||{}).value||'';
+  const p={id,act,dibebankan:beban,customer:g('tkd-cust'),noInv:g('tkd-noinv'),tglInv:g('tkd-tglinv'),kota:g('tkd-kota'),tglSurat:g('tkd-tglsurat'),catatanAdmin:g('tkd-cat')};
+  if(act==='reopen'){ Object.keys(p).forEach(k=>{ if(!['id','act'].includes(k)) delete p[k]; }); }
+  if(act==='verify'&&!beban){ toast('Pilih dulu: biaya dibebankan ke Customer atau Kantor','error'); return; }
+  if(act==='reject'&&!p.catatanAdmin){ toast('Tulis alasan penolakan di Catatan admin','error'); document.getElementById('tkd-cat').focus(); return; }
+  if(act==='verify'&&!confirm('Verifikasi & selesaikan pengajuan ini?')) return;
+  if(act==='reject'&&!confirm('Tolak pengajuan ini? Teknisi akan melihat catatan admin dan bisa mengirim ulang.')) return;
+  try{ const r=await apiPost_('tkAdminDinasAction',p); const i=tkData_.dinas.findIndex(x=>x.id===id); if(i>=0) tkData_.dinas[i]=r.dinas; updateTkBadge_();
+    toast(act==='verify'?'Pengajuan diverifikasi & selesai':act==='reject'?'Pengajuan ditolak':act==='reopen'?'Pengajuan dibuka kembali':'Tersimpan'); renderTkDinasDetail_(id); }
+  catch(e){ toast(e.message,'error'); }
+}
+// ── Cetak Daftar Biaya Perjalanan Dinas (Word, kop & footer sama dengan invoice) ──
+function printTkDinasDocx_(id){
+  const d=tkData_.dinas.find(x=>x.id===id); if(!d) return;
+  if(typeof XLSX==='undefined'||!XLSX.CFB){ toast('Komponen Word belum termuat, cek koneksi internet','error'); return; }
+  // pakai isian yang sedang tampil (kalau belum disimpan)
+  const g=x=>{ const el=document.getElementById(x); return el?el.value.trim():''; };
+  const noInv=g('tkd-noinv')||d.noInv||'', tglInv=g('tkd-tglinv')||d.tglInv||'', kota=g('tkd-kota')||d.kota||'Jakarta', tglSurat=g('tkd-tglsurat')||d.tglSurat||String(d.diajukan||'').slice(0,10);
+  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const tglPanjang=s=>{ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||'')); return m?`${+m[3]} ${BL[+m[2]-1]} ${m[1]}`:'……………'; };
+  const pt=db.ptInfo||{};
+  try{
+    const zip=XLSX.CFB.read(INVOICE_TPL_B64,{type:'base64'});
+    const di=zip.FullPaths.indexOf('Root Entry/word/document.xml'); const docFile=zip.FileIndex[di];
+    const xml0=new TextDecoder('utf-8').decode(new Uint8Array(docFile.content));
+    const bs=xml0.indexOf('<w:body>')+8, logoEnd=xml0.indexOf('</w:p>',bs)+6;
+    const sect=(/<w:sectPr[\s\S]*?<\/w:sectPr>/.exec(xml0)||[''])[0];
+    const E=invEsc_;
+    const RPR=(o={})=>`<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b?'<w:b/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.sz||22}"/><w:szCs w:val="${o.sz||22}"/></w:rPr>`;
+    const R=(t,o)=>String(t).split('\t').map((s,i)=>(i?`<w:r>${RPR(o)}<w:tab/></w:r>`:'')+(s?`<w:r>${RPR(o)}<w:t xml:space="preserve">${E(s)}</w:t></w:r>`:'')).join('');
+    const P=(runs,o={})=>`<w:p><w:pPr>${o.tabs?`<w:tabs>${o.tabs.map(t=>`<w:tab w:val="left" w:pos="${t}"/>`).join('')}</w:tabs>`:''}<w:spacing w:before="${o.before||0}" w:after="${o.after==null?0:o.after}" w:line="${o.line||276}" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind[0]}" w:hanging="${o.ind[1]||0}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${RPR()}</w:pPr>${runs}</w:p>`;
+    const cell=(w,content,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.shd?'<w:shd w:val="clear" w:color="auto" w:fill="E7E7E7"/>':''}</w:tcPr>${content}</w:tc>`;
+    const cp=(t,o={})=>P(R(t,{b:o.b}),{jc:o.jc,line:240});
+    const rows=tkRekap_(d), tot=rows.reduce((a,x)=>a+x.j,0);
+    const W=[650,5816,2200], bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="000000"/>`).join('')+'</w:tblBorders>';
+    const tbl=`<w:tbl><w:tblPr><w:tblW w:w="8666" w:type="dxa"/><w:tblInd w:w="360" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+      <w:tr>${cell(W[0],cp('No',{b:1,jc:'center'}),{shd:1})}${cell(W[1],cp('Uraian',{b:1,jc:'center'}),{shd:1})}${cell(W[2],cp('Jumlah',{b:1,jc:'center'}),{shd:1})}</w:tr>
+      ${rows.map((x,i)=>`<w:tr>${cell(W[0],cp(String(i+1),{jc:'center',b:i===0}))}${cell(W[1],cp(x.u))}${cell(W[2],cp(fmt(x.j),{jc:'right'}))}</w:tr>`).join('')}
+      <w:tr>${cell(W[0]+W[1],cp('TOTAL',{b:1,jc:'center'}),{span:2})}${cell(W[2],cp(fmt(tot),{b:1,jc:'right'}))}</w:tr></w:tbl>`;
+    const nb='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')+'</w:tblBorders>';
+    const sigCol=(lines)=>lines.map(l=>P(R(l.t,{b:l.b,u:l.u}),{line:276})).join('');
+    const finName=pt.ttdNama||'Ashley';
+    const sig=`<w:tbl><w:tblPr><w:tblW w:w="9026" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="4513"/><w:gridCol w:w="4513"/></w:tblGrid><w:tr>
+      ${cell(4513,sigCol([{t:''},{t:'Menyetujui,'},{t:'Finance Manager'},{t:''},{t:''},{t:''},{t:''},{t:finName,b:1,u:1}]))}
+      ${cell(4513,sigCol([{t:`${kota}, ${tglPanjang(tglSurat)}`},{t:'Yang membuat keterangan,'},{t:'Pelaksana Perjalanan Dinas'},{t:''},{t:''},{t:''},{t:''},{t:d.teknisi||'',b:1,u:1}]))}</w:tr></w:tbl>`;
+    let body='';
+    body+=P(R('DAFTAR BIAYA PERJALANAN DINAS',{b:1,sz:24}),{jc:'center',before:240,after:240});
+    body+=P(R('Yang bertanda tangan di bawah ini:'),{after:60});
+    body+=P(R('Nama\t: '+(d.teknisi||'')),{tabs:[1700]});
+    body+=P(R('Jabatan\t: '+(d.jabatan||'')),{tabs:[1700]});
+    body+=P(R('Kantor\t: '+(pt.nama&&!/AR Management/i.test(pt.nama)?pt.nama:'PT. Delta Prima Makmur')),{tabs:[1700],after:200});
+    body+=P(R(`Berdasarkan Invoice nomor ${noInv||'……………'} tanggal ${tglPanjang(tglInv)}, dengan ini kami menyatakan dengan sesungguhnya bahwa:`),{jc:'both',after:60});
+    body+=P(R('1.\tBiaya transport pegawai dan/atau biaya penginapan dibawah ini meliputi:'),{ind:[360,360],tabs:[360]});
+    body+=tbl;
+    body+=P(R('2.\tJumlah uang tersebut pada angka 1 diatas benar-benar dikeluarkan untuk pelaksanaan perjalanan dinas dimaksud dan apabila di kemudian hari terdapat kelebihan atas pembayaran, kami bersedia untuk menyetorkan kembali ke rekening Kantor Delta Prima Makmur.'),{ind:[360,360],tabs:[360],jc:'both',before:60,after:120});
+    body+=P(R('Demikian pernyataan ini kami buat dengan sebenarnya, untuk dipergunakan sebagaimana mestinya.'),{jc:'both',after:360});
+    body+=sig;
+    const xml=xml0.slice(0,bs)+xml0.slice(bs,logoEnd)+body+sect+'</w:body></w:document>';
+    const bytes=new TextEncoder().encode(xml); docFile.content=bytes; docFile.size=bytes.length;
+    // footer abu-abu sama dengan invoice
+    const fIdx=zip.FullPaths.indexOf('Root Entry/word/footer1.xml');
+    if(fIdx>-1){ const fFile=zip.FileIndex[fIdx]; let fx=new TextDecoder('utf-8').decode(new Uint8Array(fFile.content));
+      fx=fx.replace(/<w:rPr>([\s\S]*?)<\/w:rPr>/g,(m0,inner)=>{ inner=inner.replace(/<w:color [^>]*\/>/g,''); const after=inner.search(/<w:(spacing|w|kern|position|sz|szCs|highlight|u|effect|bdr|shd|fitText|vertAlign|rtl|cs|em|lang|eastAsianLayout|specVanish|oMath)[ \/>]/); const c='<w:color w:val="B2B2B2"/>'; return '<w:rPr>'+(after<0?inner+c:inner.slice(0,after)+c+inner.slice(after))+'</w:rPr>'; });
+      const fb=new TextEncoder().encode(fx); fFile.content=fb; fFile.size=fb.length; }
+    zip.FullPaths.slice().forEach(fp=>{ if(fp.indexOf('Sh33tJ5')>-1) XLSX.CFB.utils.cfb_del(zip,fp); });
+    const out=XLSX.CFB.write(zip,{fileType:'zip',type:'array',compression:true});
+    const blob=new Blob([out instanceof Uint8Array?out:new Uint8Array(out)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Daftar_Biaya_Perjalanan_Dinas_${String(d.no).replace(/[^a-zA-Z0-9-]/g,'_')}_${String(d.teknisi||'').replace(/[^a-zA-Z0-9]/g,'_')}.docx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('Daftar Biaya Perjalanan Dinas (Word) terdownload');
+  }catch(e){ console.error(e); toast('Gagal membuat dokumen: '+e.message,'error'); }
+}
+
 // Catatan: modal SENGAJA tidak ditutup saat klik di luar kotak (area gelap),
 // supaya data yang sedang diisi tidak hilang kalau tidak sengaja ke-klik di
 // luar. Tutup modal hanya lewat tombol × atau "Batal".
@@ -4982,6 +5350,7 @@ async function startApp(){
   const nCek=statusMismatch_().length;
   if(nCek) setTimeout(()=>toast(`${nCek} transaksi status/A/R-nya belum sesuai aturan bukti bayar. Buka Alat Bantu › Cek Status & A/R.`,'info'),1200);
   showPaymentReminder();                   // pengingat customer terlambat bayar, tiap selesai login
+  setTimeout(()=>{ refreshTkData_(false).catch(()=>{}); },2500);   // jumlah pengajuan dinas yang menunggu reviu (badge menu Teknisi & Dinas)
 }
 
 // ═══════════════════════════════════════════════════════
