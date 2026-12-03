@@ -5005,8 +5005,10 @@ function buildInvoiceDoc_(id, type, payIdx){
 // Perjalanan Dinas (data dari aplikasi teknisi lewat Code.gs; terpisah dari A/R)
 // ═══════════════════════════════════════════════════════
 let tkData_=null, tkTab_='dinas', tkFilter_='DIAJUKAN', tkSearch_='', tkDetailId_=null, tkaEditId_=null, tkAccounts_=[];
-function tkDefaultUrl_(){ try{ return new URL('teknisi.html', location.href).href.split('?')[0]; }catch(e){ return 'teknisi.html'; } }
-function tkUrl_(){ return (db.ptInfo&&db.ptInfo.teknisiUrl)||tkDefaultUrl_(); }
+// Link aplikasi teknisi (repo GitHub terpisah: teknisi-dpm)
+const TEKNISI_APP_URL='https://ashleypswork-dpm.github.io/teknisi-dpm/';
+function tkDefaultUrl_(){ return TEKNISI_APP_URL; }
+function tkUrl_(){ const u=db.ptInfo&&db.ptInfo.teknisiUrl; return (u&&!/\/ARDPM\/teknisi\.html/i.test(u))?u:tkDefaultUrl_(); }
 async function saveTkUrl_(){ db.ptInfo=db.ptInfo||{}; db.ptInfo.teknisiUrl=document.getElementById('tk-url').value.trim(); await saveData(); toast('Link aplikasi teknisi disimpan'); }
 async function copyText_(t,msg){ try{ await navigator.clipboard.writeText(t); toast(msg||'Disalin'); }catch(e){ prompt('Salin teks berikut:',t); } }
 function genTkPass_(){ const c='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; const a=new Uint32Array(8); (window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*1e9)}).getRandomValues(a); a.forEach(v=>s+=c[v%c.length]); return s; }
