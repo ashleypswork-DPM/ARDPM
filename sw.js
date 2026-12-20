@@ -1,33 +1,35 @@
-// Service worker sederhana: hanya menyimpan cache untuk file aplikasi
-// (HTML/manifest/ikon) supaya aplikasi tetap bisa dibuka walau tidak ada
-// internet. TIDAK menyimpan cache untuk data (itu tetap lewat Google Sheets
-// / Apps Script secara langsung, harus online untuk sinkron).
-const CACHE_NAME = 'ar-management-shell-v9';
-const SHELL_FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+// sw.js — AR Management
+// Strategi "network-first": selalu ambil versi terbaru dari GitHub.
+// Cache hanya dipakai kalau sedang offline. Cache versi lama dihapus otomatis,
+// jadi setiap update index.html langsung tampil tanpa perlu bersihkan cache.
+const CACHE = 'ar-dpm-v2';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES))
-  );
-  self.skipWaiting();
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  // Jangan pernah cache permintaan ke Google Apps Script (data harus selalu live).
-  if (url.hostname.includes('script.google.com') || url.hostname.includes('script.googleusercontent.com')) {
-    return; // biarkan browser fetch langsung ke jaringan seperti biasa
-  }
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;                       // POST ke Apps Script tidak disentuh
+  if (new URL(req.url).origin !== self.location.origin) return; // CDN, Google, dll. tidak disentuh
+  e.respondWith((async () => {
+    try {
+      const fresh = await fetch(req, { cache: 'no-store' });
+      if (fresh && fresh.ok) {
+        const c = await caches.open(CACHE);
+        c.put(req, fresh.clone());
+      }
+      return fresh;
+    } catch (err) {
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      throw err;
+    }
+  })());
 });
