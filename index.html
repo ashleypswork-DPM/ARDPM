@@ -2072,6 +2072,11 @@ function tfMark_(type,p){ // 'bad' = pembayaran di bulan itu yang FP-nya belum d
   if(tfFp_[type]==='LENGKAP') return inM?'':'dim';
   return inM?'':'dim';
 }
+// Urutan tabel: Tgl PO terlama → terbaru (yang belum ada Tgl PO di paling bawah; tanggal sama → urutan input)
+function sortByPO_(list){
+  return list.map((r,i)=>({r,i})).sort((a,b)=>{ const x=String(a.r.tglPO||''), y=String(b.r.tglPO||'');
+    if(!x!==!y) return x?-1:1; return x.localeCompare(y)||a.i-b.i; }).map(o=>o.r);
+}
 function tfMatch_(type,r){
   if(!tfActive_(type)) return true;
   const ps=r.payments||[]; if(!ps.length) return false;
@@ -2351,7 +2356,7 @@ async function renderMesinTableBody(){
   const cont=document.getElementById('mesin-table-container');
   if(!cont) return;
   const all=mesinAktif_().filter(m=>m.salesId===currentSalesId);
-  const filtered=all.filter(r=>matchesSelFilter_(r,mesinFilterSel)&&matchesSearch_(r,mesinSearchQ)&&tfMatch_('mesin',r));
+  const filtered=sortByPO_(all.filter(r=>matchesSelFilter_(r,mesinFilterSel)&&matchesSearch_(r,mesinSearchQ)&&tfMatch_('mesin',r)));
   const sumEl=document.getElementById('sum-mesin'); if(sumEl) sumEl.innerHTML=renderSummary(filtered);
   const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
   if(mesinPage>totalPages) mesinPage=totalPages;
@@ -2493,7 +2498,7 @@ async function renderSpareTableBody(){
   const cont=document.getElementById('spare-table-container');
   if(!cont) return;
   const all=db.spare.filter(m=>m.salesId===currentSalesId);
-  const filtered=all.filter(r=>matchesSelFilter_(r,spareFilterSel)&&matchesSearch_(r,spareSearchQ)&&tfMatch_('spare',r));
+  const filtered=sortByPO_(all.filter(r=>matchesSelFilter_(r,spareFilterSel)&&matchesSearch_(r,spareSearchQ)&&tfMatch_('spare',r)));
   const sumEl=document.getElementById('sum-spare'); if(sumEl) sumEl.innerHTML=renderSummary(filtered);
   const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
   if(sparePage>totalPages) sparePage=totalPages;
